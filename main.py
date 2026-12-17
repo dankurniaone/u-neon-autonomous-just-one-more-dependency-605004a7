@@ -1,16 +1,17 @@
 import os
+from pathlib import Path
 
-ENTRY = (
-    "Just `is-even`, please: at 02:14 my 1,204 dependencies met to decide "
-    "if 2 is even, elected `is-odd` chair, and adjourned until Q3."
+LINE = (
+    "The last package's postinstall script froze on 'I'm not a robot' "
+    "at 03:14. I need one more dependency: a character witness willing "
+    "to lie under oath."
 )
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
